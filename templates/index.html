@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="icon" type="image/jpg" href="/logo-aiksa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <div>
+        <div class="logo-title">AIKSA</div>
+        <div class="logo-sub">Admin Panel</div>
+      </div>
+    </div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">UTAMA</div>
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <span>Dashboard</span>
+    </a>
+
+    <div class="nav-section-label">MANAJEMEN</div>
+    <a class="nav-item" data-page="barang" onclick="navigate('barang')">
+      <span>Manajemen Barang</span>
+    </a>
+    <a class="nav-item" data-page="masuk" onclick="navigate('masuk')">
+      <span class="nav-icon">↓</span>
+      <span>Barang Masuk</span>
+      <span class="nav-badge masuk">+</span>
+    </a>
+
+    <div class="nav-section-label">PENJUALAN</div>
+    <a class="nav-item" data-page="katalog" onclick="navigate('katalog')">
+      <span>Katalog Paket</span>
+    </a>
+    <a class="nav-item" data-page="keranjang" onclick="navigate('keranjang')">
+      <span>Keranjang</span>
+      <span class="nav-badge cart" id="cart-badge" style="display:none">0</span>
+    </a>
+
+    <div class="nav-section-label">LAPORAN</div>
+    <a class="nav-item" data-page="laporan" onclick="navigate('laporan')">
+      <span class="nav-icon">≡</span>
+      <span>Laporan & Struk</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="saldo-widget">
+      <div class="saldo-label">SALDO SAAT INI</div>
+      <div class="saldo-amount" id="sidebar-saldo">Rp —</div>
+    </div>
+  </div>
+</aside>
+
+<main id="main">
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 id="page-title">Dashboard</h1>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-saldo">
+        <span class="topbar-saldo-label">Saldo</span>
+        <span class="topbar-saldo-val" id="topbar-saldo">—</span>
+      </div>
+      <button class="btn-icon" onclick="showSetSaldoModal()" title="Atur Saldo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      </button>
+    </div>
+  </header>
+  <div id="content">
+    <div class="loading-screen">
+      <div class="loading-spinner"></div>
+      <p>Memuat data...</p>
+    </div>
+  </div>
+</main>
+
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="struk-overlay">
+  <div id="struk-wrapper">
+    <div id="struk-content"></div>
+    <div class="struk-actions no-print">
+      <button class="btn btn-primary" onclick="window.print()">🖨 Cetak Struk</button>
+      <button class="btn btn-ghost" onclick="closeStruk()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
